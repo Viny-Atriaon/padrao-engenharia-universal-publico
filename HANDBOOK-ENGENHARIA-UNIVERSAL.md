@@ -1308,6 +1308,14 @@ Saíram de uma triagem de cerca de sessenta ferramentas e guias de terceiros, li
 - **`TEST-DEVICE-01` — teste em tela de celular antes da entrega.** O padrão testava carga, abuso e segurança e não exigia que alguém visse o front no aparelho em que a maior parte do público está. Os fluxos críticos rodam em tela de celular, com a evidência guardada (categoria: testadores por agente em aparelhos virtuais, ou a emulação de dispositivo do navegador).
 - **`WEB-FIND-01` — o site público nasce encontrável.** Título e descrição por página, resposta direta e perguntas frequentes no conteúdo, dados estruturados válidos, sitemap, e robôs de busca e de IA liberados no `robots.txt` e na borda. `PERF-FRONT-01` cobre a velocidade; nada cobria ser achado, por buscador ou por assistente.
 
+Uma terceira leva, do mesmo dia, veio da releitura de uma apostila de prompts e guias de construção de sites. Ela mostrou que o padrão não dizia nada sobre a aparência do que entrega:
+
+- **`UX-TOKENS-01` — o sistema visual é um arquivo, não um costume.** Cores, escala de tipografia, espaçamento e raios ficam num arquivo único de tokens, escrito antes da primeira tela. Sem ele, cada tela nova inventa um cinza e um tamanho de título, e o agente construtor é quem mais faz isso — ele não lembra da tela anterior. Com ele, mudar a marca é mudar um arquivo.
+- **`UX-RESPONSIVE-01` — responsividade com números.** De 360 a 1920 px, sem rolagem horizontal, usável no toque. "Responsivo" sem número não é verificável; com número, a `TEST-DEVICE-01` mede.
+- **`UX-REAL-01` — nada inventado na interface.** Modelo de linguagem preenche seção vazia com depoimento, número e cliente plausíveis, e o resultado é propaganda enganosa com a marca do cliente. Prova social e número só entram com fonte registrada; seção sem dado sai da página.
+- **`PERF-BUDGET-01` — o orçamento de desempenho tem número.** `PERF-FRONT-01` pede "orçamento de performance" e não diz quanto nem quem mede. A candidata exige teto escrito e medição por máquina a cada entrega (categoria: Lighthouse no CI; no agente, o Chrome DevTools MCP), fontes servidas pelo próprio site e nenhum script de terceiro em tempo de execução sem ADR.
+- **`IA-PROD-01` — o agente não segura credencial de produção.** `IA-DESTRUCT-01` proíbe o comando destrutivo sem confirmação; não dizia com que credencial o agente trabalha. Ferramenta que liga o agente direto ao banco ou à publicação torna o erro possível com um pedido mal lido. Credencial de teste ou só de leitura; escrita em produção passa por pessoa.
+
 O reforço da `DEP-AGENT-01` vem da mesma triagem: versão fixada e nunca `@latest`; a leitura lista cada hook e script do pacote e o que ele faz em disco e em rede; hook que o pacote não liga sozinho não se liga à mão sem ADR; e ferramenta que baixa e executa binário, pede cookies do navegador ou usa token de sessão já autenticada é recusada.
 
 ### Quando NÃO aplicar
